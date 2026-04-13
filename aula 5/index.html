@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta CEP</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta CEP</title>
+</head>
+<body>
+    <h1>Consulta CEP</h1>
+
+    <input type="text" id="cep" placeholder="Digite o seu CEP"><br>
+    <button onclick="buscarCEP()">Buscar CEP</button><br>
+
+    <input type="text" id="logradouro" placeholder="Logradouro"><br>
+    <input type="text" id="numero" placeholder="Número"><br>
+    <input type="text" id="complemento" placeholder="Complemento"><br>
+    <input type="text" id="bairro" placeholder="Bairro"><br>
+    <input type="text" id="cidade" placeholder="Cidade"><br>
+    <input type="text" id="uf" placeholder="UF"><br>
+
+    <script>
+        const cepinput = document.querySelector("#cep");
+        const logradouroinput = document.querySelector("#logradouro");
+        const bairroinput = document.querySelector("#bairro");
+        const cidadeinput = document.querySelector("#cidade");
+        const ufinput = document.querySelector("#uf"); 
+
+        async function buscarCEP(){
+            let cep = cepinput.value.replace(/\D/g, "");
+
+            if(cep.length !== 8){
+                alert("CEP inválido!");
+                return;
+            }
+
+            const url = `https://viacep.com.br/ws/${cep}/json/`;
+
+            try{
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if(data.erro){
+                    alert("CEP não encontrado!");
+                    return;
+                }
+
+                logradouroinput.value = data.logradouro;
+                bairroinput.value = data.bairro;
+                cidadeinput.value = data.localidade;
+                ufinput.value = data.uf;
+
+            }catch(error){
+                console.error("Erro:", error);
+                alert("Erro ao buscar o CEP");
+            }
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
